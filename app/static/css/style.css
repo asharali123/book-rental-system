@@ -1,0 +1,125 @@
+/* General background overlay */
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Form container (used for login, register, add-book) */
+.form-container {
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Hero section (landing page) */
+.hero {
+    color: white;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fancy Table Styling */
+.custom-table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.custom-table thead {
+    background: linear-gradient(90deg, #343a40, #495057);
+    color: #fff;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.custom-table tbody tr {
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #f1f3f5;
+    transform: scale(1.01);
+}
+
+.custom-table td,
+.custom-table th {
+    vertical-align: middle;
+    padding: 15px;
+}
+
+.custom-table .btn {
+    min-width: 80px;
+}
+
+/* Extra styles just for book detail */
+.book-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-header {
+    background: linear-gradient(135deg, #343a40, #495057);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.book-header h2 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.book-img {
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.book-info {
+    padding: 25px;
+}
+
+.book-info strong {
+    color: #495057;
+}
+
+.book-actions .btn {
+    min-width: 120px;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 8px;
+}

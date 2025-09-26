@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title%}Books List - Book Rental Library{% endblock %}
+{% block content %}
+
+<!-- Book List Section -->
+<section class="hero">
+
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <h1 class="text-center mb-4">Available Books</h1>
+        <div class="table-responsive shadow rounded">
+            <table class="table table-hover align-middle text-center table-striped table-bordered custom-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Quantity</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book.id }}</td>
+                        <td><strong><a href="{{ url_for('user.single_bookinfo', book_id=book.id )}}"
+                                    style="text-decoration: none; color: black;">{{ book.title }}</a></strong></td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.quantity }}</td>
+                        <td>
+                            {% if book.availability %}
+                            <span class="badge bg-success">Available</span>
+                            {% else %}
+                            <span class="badge bg-danger">Borrowed</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <form action="{{ url_for('user.borrow_book', book_id=book.id) }}" method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="btn btn-sm btn-primary">Borrow</button>
+                                </form>
+
+                                <form action="{{ url_for('user.return_book', book_id=book.id) }}" method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="btn btn-sm btn-secondary">Return</button>
+                                </form>
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

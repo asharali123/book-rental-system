@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title%}Book Detail - Book Rental Library{% endblock %}
+{% block content %}
+<!-- Book Details Section -->
+<section class="py-5 mt-5 mb-5"> <!-- replaced hero -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% if book %}
+                <div class="card book-card shadow-lg">
+                    <!-- Book Header -->
+                    <div class="book-header bg-dark text-white p-3 rounded-top">
+                        <h2 class="mb-0">{{ book.title }}</h2>
+                    </div>
+                    <!-- Book Content -->
+                    <div class="text-center p-4">
+                        <img src="{{ url_for('static', filename='uploads_img/' ~ book.image) }}" alt="Book Image"
+                            class="img-fluid rounded mb-4 d-block mx-auto"
+                            style="max-height: 400px; object-fit: cover;">
+
+                        <div class="book-info text-start">
+                            <p><strong>Author:</strong> {{ book.author }}</p>
+                            <p><strong>Quantity:</strong> {{ book.quantity }}</p>
+                            <p><strong>Status:</strong>
+                                {% if book.availability %}
+                                <span class="badge bg-success">Available</span>
+                                {% else %}
+                                <span class="badge bg-danger">Not Available</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

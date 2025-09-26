@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title%}Add Books - Book Rental Library{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h3 class="text-center mb-4"><i class="bi bi-plus-circle"></i> Add New Book</h3>
+    <form action="/addbook" method="POST" enctype="multipart/form-data">
+        <!-- CSRF Token -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+            <label>Book Title</label>
+            <input type="text" name="title" class="form-control" placeholder="Enter book title" required>
+        </div>
+        <div class="mb-3">
+            <label>Author</label>
+            <input type="text" name="author" class="form-control" placeholder="Enter author name" required>
+        </div>
+        <div class="mb-3">
+            <label>Quantity</label>
+            <input type="text" name="quantity" class="form-control" placeholder="Enter quantity" required>
+        </div>
+        <div class="mb-3">
+            <label>Upload Cover Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-success w-100"><i class="bi bi-check-circle"></i> Add Book</button>
+    </form>
+</div>
+{% endblock %}
